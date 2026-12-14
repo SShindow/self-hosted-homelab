@@ -3,7 +3,7 @@
 All notable changes to this project are documented here, in the order they were built. This project is developed and documented incrementally — each entry reflects a real, completed milestone rather than a planned roadmap.
 
 ## [Unreleased]
-- Germany node: rack assembly and switch replacement (parts ordered); Uptime Kuma; Home Assistant migration; cross-site backups
+- Germany node: DNS (Pi-hole / AdGuard Home) on the Pi 4; module write-ups for Uptime Kuma and Home Assistant (both already running); IoT VLAN; cross-site backups
 - Architecture diagram still shows the Vietnam site only
 - CPU upgrade to an Intel Core i7-4790 (non-K) planned for the next on-site visit; not yet installed
 - **Active:** replacing both ZFS mirror disks (WD Green → WD Red Plus, 2TB — originally planned as 4TB) after a third fault on the same disk left the pool running `DEGRADED` with zero redundancy (see the [ZFS pool disk fault](docs/troubleshooting.md#7-storage-diagnosing-a-faulted-disk-without-touching-hardware) entry below)
@@ -12,6 +12,14 @@ All notable changes to this project are documented here, in the order they were 
 - Re-test outstanding on whether the arr-stack's per-container `dns:` overrides actually function, given the ISP appears to block port 53 to third-party resolvers
 - Minecraft server runs in offline mode with no whitelist; Tailscale ACLs for shared users not yet set
 - Service names pending for Nextcloud (`trusted_domains`/`overwriteprotocol`), Lidarr and Grafana; Germany node services (Vaultwarden, Uptime Kuma, Home Assistant) to use the same scheme
+
+## 2026 — Germany node: mini rack, managed switch and Raspberry Pi 4
+- Assembled the Tecmojo 10" 6U rack: Raspberry Pi 4 on top of the switch, TL-SG108E on its own shelf, an airflow gap, the OptiPlex, and the power strip at the bottom — see [Mini rack build](docs/germany-node-proxmox.md#mini-rack-build)
+- Returned the unmanaged LS1005G; the TL-SG108E is now the only switch (port 1 router, 2 `pve-de`, 3 desktop, 4 Pi)
+- **Found the switch's fallback management IP `192.168.0.1` clashing with the router's.** DHCP on the switch didn't take effect, so it got a static `192.168.0.2` backed by a router reservation; default password replaced, config exported (kept out of the repo), firmware left alone because the shipped build is newer than TP-Link's public download
+- Raspberry Pi 4 (4 GB): heatsinks, 5 V case fan on GPIO pins 4/6, Raspberry Pi OS Lite 64-bit (Trixie), hostname `pi4-dns`, reserved at `192.168.0.3`, fully updated, 34–36.5 °C at idle; Raspberry Pi Connect off in favour of Tailscale
+- Triaged reused microSD cards: a Transcend 32 GB was permanently read-only (format failed at 0 %); a Netac 64 GB passed H2testw with 59,633 MB written and verified, 0 errors
+- First boot came up without SSH despite Imager reporting it enabled; reflashed with an empty `ssh` file in the boot partition as a second switch, and SSH was open on the first try
 
 ## 2026 — Service naming: Tailscale Services
 - Replaced `http://<tailscale-ip>:<port>` with `https://<service>.<tailnet>.ts.net` for 11 services (Jellyfin, Immich, Seerr, Sonarr, Radarr, Prowlarr, Bazarr, Cleanuparr, Homepage, download client, TrueNAS UI) — see [Service Naming](docs/service-naming-tailscale.md)

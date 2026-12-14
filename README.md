@@ -23,7 +23,7 @@ Each site does what it's best placed to do. **Storage stays in Vietnam**, where 
 An old desktop PC (Pentium G3240, 16 GB, 2 × 2 TB ZFS mirror) at the family home, administered entirely remotely. It runs file sharing, photo backup (Immich), media streaming and automation (Jellyfin and the arr-stack), observability (Prometheus + Grafana) and a Minecraft server for friends in four countries. → [Node page](docs/vietnam-node-truenas.md)
 
 ### 🇩🇪 [Germany Node: Proxmox VE](docs/germany-node-proxmox.md)
-A used Dell OptiPlex 5060 Micro (i5-8500T, 16 GB), validated before use and running Proxmox VE. It's the home for apps and VMs: smart home, monitoring of the NAS from outside, and cross-site backups. Assembly into a 10" rack with a managed switch is pending. → [Node page](docs/germany-node-proxmox.md)
+A used Dell OptiPlex 5060 Micro (i5-8500T, 16 GB), validated before use and running Proxmox VE. It's the home for apps and VMs: smart home, monitoring of the NAS from outside, and cross-site backups. It lives in a 10" 6U rack with a managed switch and a Raspberry Pi 4 reserved for network services. → [Node page](docs/germany-node-proxmox.md)
 
 ## Modules
 
@@ -49,9 +49,11 @@ Each module is a self-contained build with its own goals, decisions, problems hi
 
 | Module | What it does | Status |
 |---|---|---|
-| **[Proxmox VE base](docs/germany-node-proxmox.md)** | A used OptiPlex Micro validated (SMART, MemTest), Proxmox VE on ext4, no-subscription updates, fixed IP, Tailscale with tagged non-expiring keys, TOTP 2FA. | ✅ Operational (rack assembly pending) |
-| Uptime Kuma | Up/down checks and alerts for both sites, run from the *other* site so a dead NAS can still be reported. | ⏳ Next |
-| Home Assistant | Smart home and the planned room assistant, migrated off a Hyper-V VM on the desktop. | ⏳ Planned |
+| **[Proxmox VE base](docs/germany-node-proxmox.md)** | A used OptiPlex Micro validated (SMART, MemTest), Proxmox VE on ext4, no-subscription updates, fixed IP, Tailscale with tagged non-expiring keys, TOTP 2FA. | ✅ Operational |
+| **[Mini rack + network](docs/germany-node-proxmox.md#mini-rack-build)** | Tecmojo 6U rack, TL-SG108E managed switch (fixed its out-of-the-box IP clash with the router), and a Raspberry Pi 4 base install on an H2testw-verified card. | ✅ Done |
+| Uptime Kuma | Up/down checks and alerts for both sites, run from the *other* site so a dead NAS can still be reported. | ✅ Running (write-up pending) |
+| Home Assistant | Smart home and the planned room assistant, migrated off a Hyper-V VM on the desktop to a VM on `pve-de`. | ✅ Running (write-up pending) |
+| DNS on the Pi 4 | Pi-hole or AdGuard Home as the LAN resolver. | ⏳ Next |
 | Cross-site backups | A 2.5" SSD as a ZFS target for replication from the NAS, plus Germany → Vietnam copies. | ⏳ Planned |
 
 ### Cross-site
@@ -103,7 +105,7 @@ The ten that apply across the whole homelab. The rest are on each node's page.
 
 **Vietnam node:** replace both ZFS mirror disks (WD Green → WD Red Plus, active) · CPU upgrade to an i7-4790 · Prometheus alert rules · a whitelist or login mod for the game server. Full list on the [node page](docs/vietnam-node-truenas.md#future-improvements).
 
-**Germany node:** assemble the rack and swap in the TL-SG108E · Uptime Kuma · Home Assistant migration · a 2.5" SSD backup target · a second Tapo C200. Full list on the [node page](docs/germany-node-proxmox.md#status-and-next-steps).
+**Germany node:** DNS on the Pi 4 · write-ups for Uptime Kuma and Home Assistant · an IoT VLAN on the TL-SG108E · a 2.5" SSD backup target · a second Tapo C200. Full list on the [node page](docs/germany-node-proxmox.md#status-and-next-steps).
 
 **Quality of life:** service names for Nextcloud, Lidarr and Grafana, then the Germany node's services on the same scheme · UI customization across services.
 
